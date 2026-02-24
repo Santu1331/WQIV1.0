@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - Water Quality</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="alerts.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../../index.html" class="logo-link">
+            <img src="../../assets/Logo.png" alt="Water Quality Logo" class="logo-img">
+        </a>
+        
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="../About/about.html">About Us</a></li>
+                <li><a href="../Dashboard/dashboard.html">Live Dashboard</a></li>
+                <li><a href="../Calibrations/calibrations.html">Calibrations</a></li>
+                <li><a href="alerts.html" class="active">Alerts</a></li>
+                <li><a href="../ai.html">AI</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container alerts-container">
+        <h1 class="page-title">ALERTS</h1>
+        
+        <div class="alert-banner">
+            <span class="card-label">WATER QUALITY ALERTS</span>
+            
+            <div class="info-btn">i
+                <span class="info-tooltip">Displays the highest priority active system or safety alert.</span>
+            </div>
+
+            <div class="main-alert-text" id="main-alert-display">
+                {{ System Checking... }}
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="alerts-table">
+                <thead>
+                    <tr>
+                        <th>Sr. No</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Alert Type</th>
+                        <th>Alert</th>
+                        <th>Risk</th>
+                    </tr>
+                </thead>
+                <tbody id="alerts-tbody">
+                    </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script src="../../script.js"></script>
+    <script src="alerts.js"></script>
+</body>
+</html>

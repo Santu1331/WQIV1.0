@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calibrations - Water Quality</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="calibrations.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../../index.html" class="logo-link">
+            <img src="../../assets/Logo.png" alt="Water Quality Logo" class="logo-img">
+        </a>
+        
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="../About/about.html">About Us</a></li>
+                <li><a href="../Dashboard/dashboard.html">Live Dashboard</a></li>
+                <li><a href="calibrations.html" class="active">Calibrations</a></li>
+                <li><a href="../Alerts/alerts.html">Alerts</a></li>
+                <li><a href="../ai.html">AI</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container calib-container">
+        <h1 class="page-title">Sensor Health And Calibrations</h1>
+        
+<div class="health-grid">
+            <div class="calib-card health-card">
+                <span class="card-label">pH</span>
+                
+                <div class="info-btn">i
+                    <span class="info-tooltip">Current physical condition of the pH probe based on drift and response time.</span>
+                </div>
+
+                <span class="health-value" id="health-ph">98%</span>
+            </div>
+
+            <div class="calib-card health-card">
+                <span class="card-label">TDS</span>
+                
+                <div class="info-btn">i
+                    <span class="info-tooltip">Current physical condition of the TDS prongs based on mineral buildup.</span>
+                </div>
+
+                <span class="health-value" id="health-tds">55%</span>
+            </div>
+
+            <div class="calib-card health-card">
+                <span class="card-label">Turbidity</span>
+                
+                <div class="info-btn">i
+                    <span class="info-tooltip">Lens clarity and laser diode health of the Turbidity sensor.</span>
+                </div>
+
+                <span class="health-value" id="health-turbidity">45%</span>
+            </div>
+        </div>
+
+        <div class="action-grid">
+            
+            <div class="left-panel">
+                <div class="calib-card alert-box">
+                    <span class="card-label">ALERTS</span>
+                    <div class="alert-message" id="calibration-alert">
+                        {{ TURBIDITY SENSOR NEEDS Calibrations }}
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button class="calib-btn" id="btn-ph">Calibrate Ph<br>Sensor</button>
+                    <button class="calib-btn" id="btn-tds">Calibrate TDS<br>Sensor</button>
+                    <button class="calib-btn" id="btn-turbidity">Calibrate<br>Turbidity Sensor</button>
+                </div>
+            </div>
+
+            <div class="calib-card info-box">
+                <span class="card-label">INFO</span>
+                <div class="info-content" id="info-display">
+                    System operating normally. Select a sensor calibration button to view the standard operating procedure (SOP).
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../../script.js"></script>
+    <script src="calibrations.js"></script>
+</body>
+</html>

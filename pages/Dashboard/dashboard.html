@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Dashboard - Water Quality</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../../index.html" class="logo-link">
+            <img src="../../assets/Logo.png" alt="Water Quality Logo" class="logo-img">
+        </a>
+        
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="../About/about.html">About Us</a></li>
+                <li><a href="dashboard.html" class="active">Live Dashboard</a></li>
+                <li><a href="../Calibrations/calibrations.html">Calibrations</a></li>
+                <li><a href="../Alerts/alerts.html">Alerts</a></li>
+                <li><a href="../ai.html">AI</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container dashboard-container">
+        <h1 class="page-title">LIVE DASHBOARD</h1>
+        
+        <div class="dashboard-grid">
+            <div class="sensor-card full-width">
+                <div class="card-header">
+                    <span class="sensor-name">Water Quality</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Overall safety rating based on combined sensor data.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-quality">Drinkable</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">pH</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Measures acidity or alkalinity (0-14). 7 is neutral.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-ph">7.01</span>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">TDS</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Total Dissolved Solids: Concentration of dissolved particles in water.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-tds">342 PPM</span>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">Turbidity</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Measures water clarity. High NTU means cloudy water.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-turbidity">5 NTU</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">EC</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Electrical Conductivity: Indicates the amount of salts/minerals present.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-ec">5.0 S/M</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">TEMP</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Temperature of the water in degrees Celsius.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-temp">25.0 °C</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">Hardness</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Concentration of calcium and magnesium ions.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-hardness">20 N/mm²</span>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">Chlorides</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Concentration of salts often from road salt or industrial runoff.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-chlorides">10.0 Mmol/L</span>
+            </div>
+
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">TSS</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Total Suspended Solids: Particles that can be trapped by a filter.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-tss">15 PPM</span>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">Salinity</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">The saltiness or dissolved salt content of a body of water.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-salinity">55 PPM</span>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="card-header">
+                    <span class="sensor-name">Heavy Metals</span>
+                    <div class="info-btn">i
+                        <span class="info-tooltip">Toxic metals like Lead or Mercury. Keep as low as possible.</span>
+                    </div>
+                </div>
+                <span class="sensor-value" id="val-metals">1.00 g/cm3</span>
+            </div>
+        </div>
+
+        <p class="dashboard-note">Note:- Hardness, Chlorides, TSS, Salinity and Heavy metals are derived hence may not be 100% correct</p>
+
+        <div class="analytics-section">
+            <h2 class="section-title">Trend Analytics</h2>
+
+            <div class="graphs-grid">
+                <div class="graph-container">
+                    <div class="graph-header">pH vs Temperature</div>
+                    <div class="chart-wrapper">
+                        <canvas id="phTempChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    <div class="graph-header">TDS vs Electrical Conductivity (EC)</div>
+                    <div class="chart-wrapper">
+                        <canvas id="tdsEcChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    <div class="graph-header">Turbidity vs Total Suspended Solids (TSS)</div>
+                    <div class="chart-wrapper">
+                        <canvas id="turbTssChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    <div class="graph-header">Hardness vs Chlorides</div>
+                    <div class="chart-wrapper">
+                        <canvas id="hardChlorChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="graph-container full-width">
+                    <div class="graph-header">Salinity vs Heavy Metals</div>
+                    <div class="chart-wrapper">
+                        <canvas id="salMetalsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
