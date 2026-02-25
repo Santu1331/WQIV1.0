@@ -25,7 +25,7 @@
                 <li><a href="dashboard.html" class="active">Live Dashboard</a></li>
                 <li><a href="../Calibrations/calibrations.html">Calibrations</a></li>
                 <li><a href="../Alerts/alerts.html">Alerts</a></li>
-                <li><a href="../ai.html">AI</a></li>
+                <li><a href="../AI/ai.html">AI</a></li>
             </ul>
             
             <div class="hamburger">
@@ -46,6 +46,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-quality">Drinkable</span>
+                <span class="sensor-status" id="status-quality">Good</span>
             </div>
 
             <div class="sensor-card">
@@ -56,6 +57,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-ph">7.01</span>
+                <span class="sensor-status" id="status-ph">Good</span>
             </div>
             
             <div class="sensor-card">
@@ -66,6 +68,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-tds">342 PPM</span>
+                <span class="sensor-status" id="status-tds">Good</span>
             </div>
             
             <div class="sensor-card">
@@ -76,6 +79,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-turbidity">5 NTU</span>
+                <span class="sensor-status" id="status-turbidity">Good</span>
             </div>
 
             <div class="sensor-card">
@@ -86,6 +90,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-ec">5.0 S/M</span>
+                <span class="sensor-status" id="status-ec">Good</span>
             </div>
 
             <div class="sensor-card">
@@ -96,6 +101,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-temp">25.0 °C</span>
+                <span class="sensor-status" id="status-temp">Good</span>
             </div>
 
             <div class="sensor-card">
@@ -106,6 +112,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-hardness">20 N/mm²</span>
+                <span class="sensor-status" id="status-hardness">Good</span>
             </div>
             
             <div class="sensor-card">
@@ -116,6 +123,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-chlorides">10.0 Mmol/L</span>
+                <span class="sensor-status" id="status-chlorides">Good</span>
             </div>
 
             <div class="sensor-card">
@@ -126,6 +134,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-tss">15 PPM</span>
+                <span class="sensor-status" id="status-tss">Good</span>
             </div>
             
             <div class="sensor-card">
@@ -136,6 +145,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-salinity">55 PPM</span>
+                <span class="sensor-status" id="status-salinity">Good</span>
             </div>
             
             <div class="sensor-card">
@@ -146,6 +156,7 @@
                     </div>
                 </div>
                 <span class="sensor-value" id="val-metals">1.00 g/cm3</span>
+                <span class="sensor-status" id="status-metals">Good</span>
             </div>
         </div>
 
@@ -193,8 +204,13 @@
         </div>
     </main>
 
+    <!-- Firebase SDK - Uncomment when connecting to Firebase -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app.js"></script> -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-database.js"></script> -->
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../../script.js"></script>
+    <script src="../../auth.js"></script>
     <script src="dashboard.js"></script>
 </body>
 </html>

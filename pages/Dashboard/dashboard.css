@@ -30,7 +30,7 @@
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.2);
     padding: 25px;
-    height: 140px;
+    height: 160px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -60,6 +60,49 @@
     font-weight: 800;
     align-self: flex-end;
     color: var(--text-light);
+}
+
+/* --- SENSOR STATUS INDICATORS --- */
+.sensor-status {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    align-self: flex-end;
+}
+
+.sensor-status.good {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+.sensor-status.warning {
+    background: rgba(241, 196, 15, 0.2);
+    color: #f1c40f;
+    border: 1px solid #f1c40f;
+}
+
+.sensor-status.danger {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+/* Card border color based on status */
+.sensor-card.status-good {
+    border-color: rgba(46, 204, 113, 0.5);
+}
+
+.sensor-card.status-warning {
+    border-color: rgba(241, 196, 15, 0.5);
+}
+
+.sensor-card.status-danger {
+    border-color: rgba(231, 76, 60, 0.5);
 }
 
 .dashboard-note {
@@ -195,7 +238,7 @@
     }
     
     .sensor-card {
-        height: 120px; 
+        height: 140px; 
     }
     
     .page-title {
@@ -205,14 +248,13 @@
      /* --- NEW: Fix Tooltip Overflow on Mobile --- */
     .info-tooltip {
         left: auto;
-        right: -10px; /* Anchors the box to the right side so it expands left */
+        right: -10px;
         margin-left: 0;
     }
 
     .info-tooltip::after {
         left: auto;
-        right: 15px; /* Moves the little pointer arrow to align with the 'i' button */
+        right: 15px;
         margin-left: 0;
     }
 }
-

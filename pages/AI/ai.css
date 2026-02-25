@@ -1,0 +1,286 @@
+/* =========================================
+   AI RECOMMENDATIONS PAGE STYLES
+========================================= */
+.ai-container {
+    padding-top: 50px;
+    padding-bottom: 80px;
+}
+
+.page-title {
+    font-family: var(--font-heading);
+    color: var(--text-light);
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    color: var(--primary-accent);
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* --- PARAMETERS SECTION --- */
+.parameters-section {
+    margin-bottom: 50px;
+}
+
+.parameters-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.param-card {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.param-card:hover {
+    border-color: var(--primary-accent);
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px);
+}
+
+.param-name {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.param-value {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.param-status {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Status Colors */
+.status-good {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+.status-warning {
+    background: rgba(241, 196, 15, 0.2);
+    color: #f1c40f;
+    border: 1px solid #f1c40f;
+}
+
+.status-danger {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+/* --- RECOMMENDATIONS SECTION --- */
+.recommendations-section {
+    margin-bottom: 50px;
+}
+
+.recommendations-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.recommendation-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateX(5px);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.recommendation-card.danger {
+    border-left: 4px solid #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.recommendation-card.warning {
+    border-left: 4px solid #f1c40f;
+    background: rgba(241, 196, 15, 0.1);
+}
+
+.recommendation-card.good {
+    border-left: 4px solid #2ecc71;
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.recommendation-card.info {
+    border-left: 4px solid #5A8DF8;
+    background: rgba(90, 141, 248, 0.1);
+}
+
+.rec-icon {
+    font-size: 1.8rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.rec-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-light);
+}
+
+.rec-content p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity: 0.9;
+    color: var(--text-light);
+}
+
+/* --- ASSESSMENT SECTION --- */
+.assessment-section {
+    margin-bottom: 30px;
+}
+
+.assessment-card {
+    border-radius: 12px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.assessment-card.good {
+    border-color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.assessment-card.warning {
+    border-color: #f1c40f;
+    background: rgba(241, 196, 15, 0.1);
+}
+
+.assessment-card.danger {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.assessment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.assessment-label {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.assessment-rating {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
+.assessment-rating.good {
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.2);
+}
+
+.assessment-rating.warning {
+    color: #f1c40f;
+    background: rgba(241, 196, 15, 0.2);
+}
+
+.assessment-rating.danger {
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.2);
+}
+
+.assessment-description {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+@media (max-width: 1200px) {
+    .parameters-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .parameters-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .param-card {
+        padding: 15px;
+    }
+    
+    .param-value {
+        font-size: 1.3rem;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .recommendation-card {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .assessment-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .parameters-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Global settings based on your reference code
+    // Global settings
     Chart.defaults.color = 'rgba(255, 255, 255, 0.7)';
     Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
     const maxDataPoints = 20;
@@ -7,6 +7,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // Colors
     const colorPink = '#FE7693';
     const colorBlue = '#5A8DF8';
+
+    // Firebase configuration - UPDATE THIS WITH YOUR FIREBASE CONFIG
+    // const firebaseConfig = {
+    //     apiKey: "YOUR_API_KEY",
+    //     authDomain: "YOUR_PROJECT.firebaseapp.com",
+    //     databaseURL: "https://YOUR_PROJECT.firebaseio.com",
+    //     projectId: "YOUR_PROJECT_ID",
+    //     storageBucket: "YOUR_PROJECT.appspot.com",
+    //     messagingSenderId: "YOUR_SENDER_ID",
+    //     appId: "YOUR_APP_ID"
+    // };
 
     // Store history for the dynamic X-axis
     let dataHistory = {
@@ -16,6 +27,20 @@ document.addEventListener("DOMContentLoaded", () => {
         turbidity: [], tss: [],
         hardness: [], chlorides: [],
         salinity: [], metals: []
+    };
+
+    // Water quality thresholds
+    const thresholds = {
+        ph: { min: 6.5, max: 8.5 },
+        tds: { max: 500 },
+        turbidity: { max: 1 },
+        ec: { max: 2.5 },
+        temp: { min: 15, max: 30 },
+        hardness: { max: 120 },
+        chlorides: { max: 250 },
+        tss: { max: 30 },
+        salinity: { max: 1000 },
+        metals: { max: 0.01 }
     };
 
     // Helper to create dual-axis combined charts
@@ -76,6 +101,78 @@ document.addEventListener("DOMContentLoaded", () => {
     const hardChlorChart = createCombinedChart('hardChlorChart', 'Hardness', 'Chlorides', '(N/mm²)', '(Mmol/L)');
     const salMetalsChart = createCombinedChart('salMetalsChart', 'Salinity', 'Heavy Metals', '(PPM)', '(g/cm³)');
 
+    // Function to analyze parameter and return status
+    function analyzeParameter(param, value) {
+        const val = parseFloat(value);
+        const threshold = thresholds[param];
+        
+        if (!threshold) return 'good';
+        
+        switch(param) {
+            case 'ph':
+                if (val < threshold.min || val > threshold.max) return 'danger';
+                return 'good';
+            case 'tds':
+            case 'tss':
+            case 'chlorides':
+            case 'salinity':
+                if (val > threshold.max) return 'danger';
+                return 'good';
+            case 'turbidity':
+                if (val > threshold.max) return 'danger';
+                if (val > 0.5) return 'warning';
+                return 'good';
+            case 'ec':
+                if (val > threshold.max) return 'warning';
+                return 'good';
+            case 'temp':
+                if (val < threshold.min || val > threshold.max) return 'warning';
+                return 'good';
+            case 'hardness':
+                if (val > threshold.max) return 'warning';
+                return 'good';
+            case 'metals':
+                if (val > threshold.max) return 'danger';
+                if (val > 0.005) return 'warning';
+                return 'good';
+            default:
+                return 'good';
+        }
+    }
+
+    // Update status indicator
+    function updateStatus(param, status) {
+        const statusEl = document.getElementById(`status-${param}`);
+        const cardEl = document.getElementById(`val-${param}`)?.closest('.sensor-card');
+        
+        if (statusEl) {
+            statusEl.className = 'sensor-status ' + status;
+            statusEl.innerText = status.charAt(0).toUpperCase() + status.slice(1);
+        }
+        
+        if (cardEl) {
+            cardEl.classList.remove('status-good', 'status-warning', 'status-danger');
+            cardEl.classList.add('status-' + status);
+        }
+    }
+
+    // Calculate overall quality
+    function calculateOverallQuality(data) {
+        const params = ['ph', 'tds', 'turbidity', 'ec', 'temp', 'hardness', 'chlorides', 'tss', 'salinity', 'metals'];
+        let hasDanger = false;
+        let hasWarning = false;
+        
+        params.forEach(param => {
+            const status = analyzeParameter(param, data[param]);
+            if (status === 'danger') hasDanger = true;
+            if (status === 'warning') hasWarning = true;
+        });
+        
+        if (hasDanger) return { status: 'danger', text: 'Unsafe' };
+        if (hasWarning) return { status: 'warning', text: 'Caution' };
+        return { status: 'good', text: 'Drinkable' };
+    }
+
     // Update function
     function updateDashboardUI(data) {
         if(document.getElementById("val-temp")) document.getElementById("val-temp").innerText = data.temp + " °C";
@@ -88,6 +185,23 @@ document.addEventListener("DOMContentLoaded", () => {
         if(document.getElementById("val-chlorides")) document.getElementById("val-chlorides").innerText = data.chlorides + " Mmol/L";
         if(document.getElementById("val-salinity")) document.getElementById("val-salinity").innerText = data.salinity + " PPM";
         if(document.getElementById("val-metals")) document.getElementById("val-metals").innerText = data.metals + " g/cm3";
+
+        // Update status indicators
+        updateStatus('ph', analyzeParameter('ph', data.ph));
+        updateStatus('tds', analyzeParameter('tds', data.tds));
+        updateStatus('turbidity', analyzeParameter('turbidity', data.turbidity));
+        updateStatus('ec', analyzeParameter('ec', data.ec));
+        updateStatus('temp', analyzeParameter('temp', data.temp));
+        updateStatus('hardness', analyzeParameter('hardness', data.hardness));
+        updateStatus('chlorides', analyzeParameter('chlorides', data.chlorides));
+        updateStatus('tss', analyzeParameter('tss', data.tss));
+        updateStatus('salinity', analyzeParameter('salinity', data.salinity));
+        updateStatus('metals', analyzeParameter('metals', data.metals));
+
+        // Update overall quality
+        const overall = calculateOverallQuality(data);
+        if(document.getElementById("val-quality")) document.getElementById("val-quality").innerText = overall.text;
+        updateStatus('quality', overall.status);
 
         const now = new Date();
         const timeStr = now.getHours().toString().padStart(2, '0') + ":" + 
@@ -128,7 +242,45 @@ document.addEventListener("DOMContentLoaded", () => {
         salMetalsChart.update();
     }
 
-    // SIMULATION LOOP
+    // ============================================
+    // FIREBASE INTEGRATION - READY FOR IOT DATA
+    // ============================================
+    
+    // TO ENABLE FIREBASE:
+    // 1. Uncomment the firebase import in your HTML
+    // 2. Add your firebase config above
+    // 3. Uncomment the initializeApp and enable the real-time listener
+    
+    // Example Firebase data structure expected from IoT:
+    // {
+    //   temp: 25.0,
+    //   ph: 7.0,
+    //   tds: 340,
+    //   ec: 1.5,
+    //   turbidity: 0.5,
+    //   tss: 15,
+    //   hardness: 60,
+    //   chlorides: 50,
+    //   salinity: 200,
+    //   metals: 0.001,
+    //   timestamp: "2024-01-01T12:00:00Z"
+    // }
+
+    // Function to fetch data from Firebase (call this instead of simulation)
+    // async function fetchFromFirebase() {
+    //     const database = firebase.database();
+    //     const sensorRef = database.ref('sensors/water-quality');
+    //     
+    //     sensorRef.on('value', (snapshot) => {
+    //         const data = snapshot.val();
+    //         if (data) {
+    //             updateDashboardUI(data);
+    //         }
+    //     });
+    // }
+
+    // SIMULATION LOOP - FOR TESTING ONLY
+    // Replace this with fetchFromFirebase() when connected to Firebase
     setInterval(() => {
         const simulatedData = {
             temp: (25 + (Math.random() - 0.5)).toFixed(1),
@@ -144,4 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         updateDashboardUI(simulatedData);
     }, 2000);
+
+    // TO CONNECT TO FIREBASE, uncomment below:
+    // fetchFromFirebase();
 });

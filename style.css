@@ -200,6 +200,41 @@ body.home-page::before {
     background: rgba(254, 118, 147, 0.05); 
 }
 
+/* Hero Buttons Container */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-btn-secondary {
+    background: var(--primary-accent);
+    border-color: var(--primary-accent);
+}
+
+.hero-btn-secondary:hover {
+    background: transparent;
+    color: var(--primary-accent);
+}
+
+/* Login/Logout link styles */
+.login-link,
+.logout-link {
+    font-weight: 600 !important;
+}
+
+.login-link {
+    color: var(--primary-accent) !important;
+}
+
+.logout-link {
+    color: var(--text-light) !important;
+}
+
+.logout-link:hover {
+    color: var(--primary-accent) !important;
+}
+
 /* =========================================
    ABOUT US SECTION (Text & Image Grid)
 ========================================= */

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendations - Water Quality</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../../index.html" class="logo-link">
+            <img src="../../assets/Logo.png" alt="Water Quality Logo" class="logo-img">
+        </a>
+        
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="About/about.html">About Us</a></li>
+                <li><a href="Dashboard/dashboard.html">Live Dashboard</a></li>
+                <li><a href="Calibrations/calibrations.html">Calibrations</a></li>
+                <li><a href="Alerts/alerts.html">Alerts</a></li>
+                <li><a href="ai.html" class="active">AI</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container ai-container">
+        <h1 class="page-title">AI Recommendations</h1>
+        
+        <!-- AI Recommendations Section -->
+        <section class="recommendations-section">
+            <h2 class="section-title">Prescriptive Recommendations</h2>
+            <div class="recommendations-grid" id="recommendations-container">
+                <!-- Recommendations will be dynamically inserted here -->
+                <div class="recommendation-card info">
+                    <div class="rec-icon">ℹ️</div>
+                    <div class="rec-content">
+                        <h3>Analyzing Water Quality</h3>
+                        <p>AI is currently processing your water quality data to generate personalized recommendations...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Assessment -->
+        <section class="assessment-section">
+            <div class="assessment-card" id="assessment-card">
+                <div class="assessment-header">
+                    <span class="assessment-label">Overall Water Quality Assessment</span>
+                    <span class="assessment-rating" id="overall-rating">--</span>
+                </div>
+                <p class="assessment-description" id="overall-description">
+                    Loading assessment...
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Firebase SDK - Uncomment when connecting to Firebase -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-app.js"></script> -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/9.x.x/firebase-database.js"></script> -->
+    
+    <script src="../script.js"></script>
+    <script src="../auth.js"></script>
+    <script src="ai.js"></script>
+</body>
+</html>
